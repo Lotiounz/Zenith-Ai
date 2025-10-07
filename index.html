@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Zenith AI</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 30px;
+      background: #f2f2f2;
+      text-align: center;
+    }
+
+    img {
+      width: 200px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    form {
+      margin-top: 20px;
+    }
+
+    input {
+      padding: 10px;
+      width: 60%;
+    }
+
+    button {
+      padding: 10px 20px;
+    }
+
+    #answer {
+      margin-top: 20px;
+      color: #006600;
+      font-weight: bold;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 14px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <!-- Logo -->
+  <img src="/logo.png" alt="Logo Zenith AI" />
+
+  <h1>Selamat Datang di Zenith AI</h1>
+  <p>Silakan ajukan pertanyaanmu di bawah ini.</p>
+
+  <form id="askForm">
+    <input type="text" id="question" placeholder="Contoh: Apa itu AI?" required />
+    <button type="submit">Tanya</button>
+  </form>
+
+  <div id="answer"></div>
+
+  <footer>
+    <p>Dikembangkan oleh <strong>Raditya</strong></p>
+    <p>Hubungi pengembang: <a href="https://wa.me/6282261610293" target="_blank">+6282261610293</a></p>
+  </footer>
+
+  <script>
+    document.getElementById("askForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const question = document.getElementById("question").value;
+      document.getElementById("answer").textContent = "Memproses...";
+
+      const res = await fetch("/api/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question }),
+      });
+
+      const data = await res.json();
+      document.getElementById("answer").textContent = data.answer || data.error;
+    });
+  </script>
+</body>
+</html>
